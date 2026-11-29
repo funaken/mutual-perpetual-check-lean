@@ -674,7 +674,7 @@ FIDEの条番号は、本文冒頭の局所条件の対応表と同じ2023年版
 
 ```sh
 ./scripts/verify_chess.sh
-./scripts/verify_phase6.sh --phase6-complete
+./scripts/verify.sh
 ```
 
 前者は `MPC.Chess` と `MPC.Chess.Verification` を独立してビルドする。

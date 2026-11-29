@@ -5,7 +5,7 @@ import MPC.Invariants.DiscHTrace
 `disc_H_state_total_invariant`, restated on the GameSeq-independent trace model. The earlier GameSeq statement depended on the residual axiom
 `discH_state_total_boardMoveStaticEndpointActiveLowerBoundTargets_ax`, and both
 were deleted. GameSeq cannot satisfy the movement rules, so the
-paper's Proposition 3.8 is proved on traces instead (`MPC/Basic/DiscHTrace.lean`).
+paper's Proposition 3.8 is proved on traces instead (`MPC/Invariants/DiscHTrace.lean`).
 
 The premises are those of a periodic mutual-check trace: transitions,
 owner-owned board-move sources, consistent king placement, every move leaving

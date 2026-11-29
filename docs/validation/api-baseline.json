@@ -1,6 +1,6 @@
 {
   "baseline": "Lean v4.36.0 migration",
-  "previous_baseline": "67f7d62 (Lean v4.16.0); see docs/validation/toolchain-migration-4.36.md",
+  "previous_baseline": "67f7d62 in the non-public development repository (Lean v4.16.0); see docs/validation/toolchain-migration-4.36.md",
   "scope": "exported MPC declarations, including generated declarations; excluding private/internal names",
   "normalization": "binder names and formatting only; see scripts/check_api.py",
   "declarations": {

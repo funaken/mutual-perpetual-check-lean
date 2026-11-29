@@ -24,7 +24,6 @@ lake exe cache get
 証明項をLeanで再構築することを区別する。Lean/Mathlibそのもののソースからの再構築を
 この手順の検証範囲とはしない。
 
-同じ検証は既存の`./scripts/verify_phase6.sh --phase6-complete`でも実行できる。
 Gitメタデータのない配布アーカイブでも証明とAPI比較を実行でき、`git diff --check`だけは
 Git checkoutで実行する。
 
@@ -34,7 +33,7 @@ Git checkoutで実行する。
 - 独自公理・証明穴・`native_decide`がないこと、および本体のimportがTests/Legacyを読まないこと。
 - 主定理の正確な型とLean標準公理だけへの依存。
 - Lean 4.36への移行時に記録した**799**個の公開`MPC`宣言の型・公理依存との一致。
-  旧基準`67f7d62`（Lean 4.16、768宣言）との対応は[移行記録](../docs/validation/toolchain-migration-4.36.md)にある。
+  旧基準`67f7d62`（非公開の開発リポジトリのコミット、Lean 4.16、768宣言）との対応は[移行記録](../docs/validation/toolchain-migration-4.36.md)にある。
   自動生成の公開宣言を含み、private宣言は含まない。型は束縛変数の名前を除いて比較する。
 - 元の回帰検証と依存ガード。共通化した6補題には追加のガードがある。
 - 将棋とチェスの主定理、およびFIDE第9.2.3条の系について、Leanのカーネルとは独立した型検査器
@@ -130,7 +129,6 @@ pdftoppm -scale-to 1250 -png output/pdf/main.pdf .cache/paper-preview/page
 
 - [原論文の命題・モデルとの対応](../docs/publication-model-audit.md)
 - [原稿で引用する宣言とソース位置](../docs/validation/manuscript-declarations.md)
-- [モジュール移行表](../docs/module-map.md)
 - [ソース統計](../docs/validation/source-metrics.json)
 - [全import図のGraphvizソース](../docs/validation/imports.dot)
 
