@@ -1,0 +1,38 @@
+# Rebuild and re-check the proofs on GitHub-hosted runners, so that anyone can
+# see the result alongside the locally recorded files in docs/validation/.
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Install the pinned Lean toolchain and fetch Mathlib's prebuilt cache only.
+      # This project itself is built from scratch by verify.sh, without the GitHub cache.
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+
+      - name: Build and verify (sources, API, axioms, chess, nanoda)
+        run: ./scripts/verify.sh
+
+      - name: Replay every MPC module through the kernel with leanchecker
+        run: python3 scripts/leanchecker_audit.py --jobs 3
