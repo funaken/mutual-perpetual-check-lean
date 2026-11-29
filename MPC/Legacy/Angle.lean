@@ -4,7 +4,7 @@ import MPC.Geometry.Line
 
 2D整数ベクトルの外積と角度関連の定義。
 定義4.2の角 ∠AKL と定義4.3の増減 (ang, iang, dang) は、手順モデルでは
-`MPC/Basic/AngleKey.lean` の `angleKey` と `MPC/Basic/AnglePotential.lean` で扱う。
+`MPC/Geometry/AngleKey.lean` の `angleKey` と `MPC/Invariants/AnglePotential.lean` で扱う。
 -/
 
 namespace MPC.Geometry

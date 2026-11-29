@@ -48,7 +48,7 @@ run_cmd do
     return seen
   -- 旧 `GameSeq` は削除済みで、環境にない。
   if env.contains `MPC.GameSeq then
-    throwError "MPC.GameSeq must not exist (#256)"
+    throwError "MPC.GameSeq must not exist"
   let main := `MPC.mutual_perpetual_check_impossible
   let some c := env.find? main | throwError "{main} is missing"
   if c.type.getUsedConstants.any (`MPC.GameSeq).isPrefixOf then
@@ -59,7 +59,7 @@ run_cmd do
   if c.type.getUsedConstants.contains `MPC.MoveTrace.DiscoveredCheckByEachSide then
     throwError "the type of {main} assumes Proposition 4.1 (DiscoveredCheckByEachSide)"
   unless mainReach.contains `MPC.MoveTrace.discoveredCheckByEachSide_of_mutualPerpetualCheck do
-    throwError "the proof of {main} does not use Proposition 4.1's proof (#82)"
+    throwError "the proof of {main} does not use Proposition 4.1's proof"
   if c.type.getUsedConstants.contains `MPC.MoveTrace.PieceCountsAtMostTwo then
     throwError "the type of {main} assumes PieceCountsAtMostTwo"
   -- the drop rule is derived, so the type uses `PeriodicMutualCheck`.
@@ -68,9 +68,9 @@ run_cmd do
   if c.type.getUsedConstants.contains `MPC.MoveTrace.DropDestinationsEmpty then
     throwError "the type of {main} assumes DropDestinationsEmpty"
   unless mainReach.contains `MPC.MoveTrace.dropDestinationsEmpty_of_dropsFromHand do
-    throwError "the proof of {main} does not derive the drop rule (#264)"
+    throwError "the proof of {main} does not derive the drop rule"
   unless mainReach.contains `MPC.MoveTrace.pieceCountsAtMostTwo_of_dropsFromHand do
-    throwError "the proof of {main} does not derive the piece counts (#255)"
+    throwError "the proof of {main} does not derive the piece counts"
   let prop38 := `MPC.MoveTrace.discHCount_eq_of_periodic
   for (r, uses) in [(`MPC.MoveTrace.not_openableMove_forward_of_periodic, false),
       (`MPC.MoveTrace.not_openableMove_goldType_of_periodic, false),
