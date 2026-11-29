@@ -6,6 +6,8 @@ authors:
   - name: funaken
 repository-code: "https://github.com/funaken/mutual-perpetual-check-lean"
 license: MIT-0
+version: "1.0.0"
+date-released: "2026-11-30"
 preferred-citation:
   type: unpublished
   title: "Formalizing the Impossibility of Mutual Perpetual Check in Shogi and Chess in Lean 4"
